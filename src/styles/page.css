@@ -1,0 +1,146 @@
+/* The scrollable gray workspace that holds the A4 page(s). */
+.workspace {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* A single A4 page, styled like a Google-Docs page. */
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(60, 64, 67, 0.28);
+  padding: 20mm;
+  cursor: text;
+}
+
+.page-content:focus,
+.ProseMirror:focus {
+  outline: none;
+}
+
+/* ---------- Document typography ---------- */
+.ProseMirror {
+  font-size: 11pt;
+  line-height: 1.6;
+  color: #202124;
+}
+
+.ProseMirror > * + * {
+  margin-top: 0.6em;
+}
+
+.ProseMirror h1 {
+  font-size: 26pt;
+  font-weight: 600;
+}
+.ProseMirror h2 {
+  font-size: 20pt;
+  font-weight: 600;
+}
+.ProseMirror h3 {
+  font-size: 16pt;
+  font-weight: 600;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: #9aa0a6;
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.ProseMirror blockquote {
+  border-left: 3px solid #dadce0;
+  margin-left: 0;
+  padding-left: 16px;
+  color: #5f6368;
+}
+
+.ProseMirror pre {
+  background: #f1f3f4;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: 'Courier New', monospace;
+  font-size: 10pt;
+  overflow-x: auto;
+}
+
+.ProseMirror code {
+  background: #f1f3f4;
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+.ProseMirror pre code {
+  background: none;
+  padding: 0;
+}
+
+.ProseMirror img {
+  max-width: 100%;
+  height: auto;
+}
+
+.ProseMirror a {
+  color: var(--accent);
+}
+
+/* Tables */
+.ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.6em 0;
+}
+.ProseMirror th,
+.ProseMirror td {
+  border: 1px solid #dadce0;
+  padding: 6px 10px;
+  vertical-align: top;
+}
+.ProseMirror th {
+  background: #f1f3f4;
+  font-weight: 600;
+}
+
+/* Math */
+.math-inline {
+  cursor: pointer;
+  padding: 0 1px;
+}
+.math-block {
+  display: block;
+  text-align: center;
+  margin: 0.8em 0;
+  cursor: pointer;
+}
+.ProseMirror .ProseMirror-selectednode.math-inline,
+.ProseMirror .ProseMirror-selectednode.math-block {
+  outline: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* Manual page break: a labelled divider on screen. */
+.page-break {
+  height: 0;
+  border-top: 2px dashed #bdc1c6;
+  margin: 18px 0;
+  position: relative;
+}
+.page-break::after {
+  content: '페이지 나누기';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  padding: 0 8px;
+  font-size: 10px;
+  color: #9aa0a6;
+}
