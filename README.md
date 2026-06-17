@@ -37,17 +37,23 @@ npm run build    # 타입 체크 + 프로덕션 빌드 (dist/)
 - `⤓ 페이지 나누기`로 인쇄 시 페이지 경계를 추가합니다.
 - **PDF 내보내기** 버튼(또는 Ctrl/Cmd+P) → 대상에서 "PDF로 저장"을 선택합니다.
 
-## 배포 (GitHub Pages)
+## 배포 (GitHub Pages — Deploy from a branch)
 
-`.github/workflows/deploy.yml`이 `main`(및 작업 브랜치)에 push될 때 빌드 후 GitHub Pages로
-자동 배포합니다. 최초 1회 GitHub 웹에서 아래 설정이 필요합니다.
+`.github/workflows/deploy.yml`이 `main`(및 작업 브랜치)에 push될 때 빌드 후 결과물(`dist/`)을
+**`gh-pages` 브랜치**로 publish합니다. 최초 1회 GitHub 웹에서 아래 설정이 필요합니다.
 
 1. 저장소를 **Public**으로 전환 (Settings → General → Danger Zone)
-2. **Settings → Pages → Build and deployment → Source: GitHub Actions** 선택
+2. 워크플로가 한 번 실행되어 `gh-pages` 브랜치가 생성된 뒤,
+   **Settings → Pages → Build and deployment → Source: Deploy from a branch** 선택
+3. **Branch: `gh-pages` / `(root)`** 로 지정 후 저장
 
 이후 배포 주소: `https://<사용자명>.github.io/markdown-and-latex-text-editor/`
 
-> 저장소 이름이 바뀌면 `vite.config.ts`의 `base` 값을 같은 경로로 맞춰주세요.
+> 빌드는 상대 경로(`base: './'`)를 사용하므로 저장소 이름이 바뀌어도 그대로 동작합니다.
+
+### 스모크 테스트
+
+`npm run smoke` — jsdom에서 앱을 마운트해 빈 화면(렌더 크래시) 회귀를 빠르게 잡습니다.
 
 ## 한계 / 향후 과제
 
