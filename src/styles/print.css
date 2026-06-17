@@ -1,0 +1,60 @@
+/* Print / "Save as PDF" produces a clean, paginated A4 document. */
+@media print {
+  @page {
+    size: A4;
+    margin: 20mm;
+  }
+
+  /* Hide all app chrome — only the page content prints. */
+  .sidebar,
+  .toolbar,
+  .statusbar {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #root,
+  .app,
+  .main {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    display: block !important;
+  }
+
+  .workspace {
+    overflow: visible !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  /* The on-screen page margins/shadow are replaced by the @page margin. */
+  .page {
+    width: auto !important;
+    min-height: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  /* Manual page breaks force a real page boundary; hide the label. */
+  .page-break {
+    border: none !important;
+    margin: 0 !important;
+    break-before: page;
+    page-break-before: always;
+  }
+  .page-break::after {
+    display: none !important;
+  }
+
+  /* Avoid awkward splits. */
+  .ProseMirror h1,
+  .ProseMirror h2,
+  .ProseMirror h3,
+  .ProseMirror img,
+  .ProseMirror table,
+  .math-block {
+    break-inside: avoid;
+  }
+}
